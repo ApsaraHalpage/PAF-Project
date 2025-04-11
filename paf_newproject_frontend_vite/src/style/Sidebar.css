@@ -1,0 +1,97 @@
+.sidebar {
+  width: 250px;
+  background: linear-gradient(180deg, #1e1e5f 0%, #3b3b98 100%); /* Modern gradient background */
+  color: #ffffff;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+  z-index: 999;
+  font-family: 'Inter', sans-serif;
+}
+
+.sidebar-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05); /* Subtle overlay for depth */
+}
+
+.sidebar-header h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #e0e0ff; /* Lighter shade for the header text */
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 1rem 0;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  padding: 0.9rem 1.5rem;
+  color: #b0b0ff; /* Light purple for default link color */
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  transition: background-color 0.3s ease, color 0.3s ease, padding-left 0.3s ease;
+}
+
+.sidebar-nav a .nav-icon {
+  margin-right: 0.75rem;
+  font-size: 1.3rem;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-nav a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  padding-left: 2rem; /* Subtle shift on hover */
+}
+
+.sidebar-nav a:hover .nav-icon {
+  transform: scale(1.1); /* Slight icon scale on hover */
+}
+
+.sidebar-nav a.active {
+  background-color: #ff6f61; /* Vibrant coral for active link */
+  color: #ffffff;
+  position: relative;
+}
+
+.sidebar-nav a.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  background-color: #ffffff; /* White accent bar for active link */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-nav a {
+    font-size: 1rem;
+    padding: 0.8rem 1.5rem;
+  }
+
+  .sidebar-nav a .nav-icon {
+    font-size: 1.2rem;
+  }
+}

@@ -1,0 +1,95 @@
+.app-header {
+  background: linear-gradient(90deg, #2a2a72 0%, #009ffd 100%); /* Modern gradient background */
+  color: #ffffff;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  font-family: 'Inter', sans-serif;
+  width: 95%; /* Ensure the header spans the full width */
+  min-width: 95vw; /* Prevent overflow on smaller screens */
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem; /* Increased gap for better spacing */
+}
+
+.header-logo {
+  height: 45px; /* Slightly larger logo for better visibility */
+  border-radius: 50%; /* Optional: Make the logo circular */
+  object-fit: cover; /* Ensure the logo scales nicely */
+  transition: transform 0.3s ease;
+}
+
+.header-logo:hover {
+  transform: rotate(360deg); /* Subtle hover animation */
+}
+
+.header-left h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-left: 400px;
+}
+
+.menu-toggle {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 1.8rem;
+  cursor: pointer;
+  display: none;
+  transition: transform 0.3s ease;
+}
+
+.menu-toggle:hover {
+  transform: scale(1.1); /* Subtle hover effect */
+}
+
+.logout-button {
+  background-color: #ff4d4f; /* Modern red shade */
+  color: #ffffff;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.logout-button:hover {
+  background-color: #d9363e; /* Darker red on hover */
+  transform: translateY(-2px); /* Subtle lift effect */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .header-left h1 {
+    font-size: 1.3rem;
+  }
+
+  .header-logo {
+    height: 35px;
+  }
+
+  .logout-button {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .header-left {
+    gap: 1rem;
+  }
+}
