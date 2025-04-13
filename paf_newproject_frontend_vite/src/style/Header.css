@@ -21,7 +21,8 @@
 }
 
 .header-logo {
-  height: 45px; /* Slightly larger logo for better visibility */
+  height: 55px; /* Slightly larger logo for better visibility */
+  width: 55px; /* Maintain aspect ratio */
   border-radius: 50%; /* Optional: Make the logo circular */
   object-fit: cover; /* Ensure the logo scales nicely */
   transition: transform 0.3s ease;
@@ -36,7 +37,7 @@
   font-size: 1.6rem;
   font-weight: 700;
   letter-spacing: 0.5px;
-  margin-left: 400px;
+  margin-left: 600px;
 }
 
 .menu-toggle {
@@ -53,6 +54,18 @@
   transform: scale(1.1); /* Subtle hover effect */
 }
 
+/* Header right section */
+.header-right {
+  display: flex;
+  gap: 1rem;
+}
+
+/* Exit animation for header-right */
+.header-right.logging-out .message-button,
+.header-right.logging-out .logout-button {
+  animation: slideOut 0.5s ease forwards; /* Apply the exit animation */
+}
+
 /* Message button styling */
 .message-button {
   display: flex;
@@ -61,13 +74,15 @@
   background: linear-gradient(90deg, #4a90e2 0%, #357abd 100%);
   color: #fff;
   border: none;
-  padding: 0.6rem 1.2rem;
+  padding: 0rem 1rem; /* Fixed padding syntax */
   border-radius: 8px;
   font-family: 'Poppins', sans-serif;
   font-size: 0.95rem;
   font-weight: 500;
   cursor: pointer;
   transition: background 0.3s ease, transform 0.2s ease;
+  margin-left: 100px;
+  margin-top: 0px;
 }
 
 .message-button:hover {
@@ -84,20 +99,40 @@
 }
 
 .logout-button {
-  background-color: #ff4d4f; /* Modern red shade */
+  background: linear-gradient(90deg, #ff4d4f 0%, #d9363e 100%); /* Gradient for consistency */
   color: #ffffff;
   border: none;
-  padding: 0.6rem 1.2rem;
+  padding: 0.6rem 1.2rem; /* Fixed padding syntax */
   border-radius: 8px;
   cursor: pointer;
-  font-size: 1rem;
-  font-weight: 600;
-  transition: background-color 0.3s ease, transform 0.2s ease;
+  font-family: 'Poppins', sans-serif; /* Match font with message button */
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background 0.3s ease, transform 0.2s ease;
+  margin-left: 0; /* Remove margin-left to align properly */
+  margin-bottom: 0px;
 }
 
 .logout-button:hover {
-  background-color: #d9363e; /* Darker red on hover */
+  background: linear-gradient(90deg, #d9363e 0%, #ff4d4f 100%); /* Reverse gradient on hover */
   transform: translateY(-2px); /* Subtle lift effect */
+}
+
+.logout-button:active {
+  transform: translateY(0);
+}
+
+
+/* Exit animation */
+@keyframes slideOut {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(50px); /* Slide to the right */
+  }
 }
 
 /* Responsive Design */
@@ -108,18 +143,25 @@
 
   .header-left h1 {
     font-size: 1.3rem;
+    margin-left: 0; /* Remove large margin for smaller screens */
   }
 
   .header-logo {
     height: 35px;
   }
 
+  .message-button,
   .logout-button {
     padding: 0.5rem 1rem;
     font-size: 0.9rem;
+    margin-right: 0; /* Remove margin-right for better alignment */
   }
 
   .header-left {
     gap: 1rem;
+  }
+
+  .app-header {
+    padding: 0.75rem 1rem;
   }
 }
