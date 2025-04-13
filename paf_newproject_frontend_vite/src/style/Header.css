@@ -53,6 +53,36 @@
   transform: scale(1.1); /* Subtle hover effect */
 }
 
+/* Message button styling */
+.message-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(90deg, #4a90e2 0%, #357abd 100%);
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.message-button:hover {
+  background: linear-gradient(90deg, #357abd 0%, #4a90e2 100%);
+  transform: translateY(-2px);
+}
+
+.message-button:active {
+  transform: translateY(0);
+}
+
+.message-icon {
+  font-size: 1.1rem;
+}
+
 .logout-button {
   background-color: #ff4d4f; /* Modern red shade */
   color: #ffffff;

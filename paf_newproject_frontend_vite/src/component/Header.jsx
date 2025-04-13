@@ -20,9 +20,14 @@ function Header({ toggleSidebar, isSidebarOpen }) {
         <h1>Online Learning Platform</h1>
       </div>
       {isLoggedIn && (
-        <button className="logout-button" onClick={handleLogout}>
-          Logout
-        </button>
+        <div className="header-right">
+          <button className="message-button" onClick={() => navigate('/message-admin')}>
+            <span className="message-icon">✉️</span> Message Admin
+          </button>
+          <button className="logout-button" onClick={handleLogout}>
+            Logout
+          </button>
+        </div>
       )}
     </header>
   );
