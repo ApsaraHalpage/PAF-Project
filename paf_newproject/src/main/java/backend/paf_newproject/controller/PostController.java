@@ -4,6 +4,8 @@ import backend.paf_newproject.model.Comment;
 import backend.paf_newproject.model.Post;
 import backend.paf_newproject.repository.PostRepository;
 import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -26,8 +28,9 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class PostController {
 
+    private static final Logger logger = LoggerFactory.getLogger(PostController.class);
     private final PostRepository postRepository;
-    private static final String UPLOAD_DIR = "uploads/"; // Directory to store uploaded files
+    private static final String UPLOAD_DIR = "Uploads/"; // Directory to store uploaded files
 
     /**
      * Creates a new skill-sharing post with media files.
@@ -41,39 +44,49 @@ public class PostController {
             @RequestParam("description") String description,
             @RequestHeader("userId") String userId,
             @RequestParam(value = "files", required = false) MultipartFile[] files) throws IOException {
-        Post post = new Post();
-        post.setUserId(userId);
-        post.setDescription(description);
-        post.setCreatedAt(LocalDateTime.now().toString());
+        try {
+            logger.info("Creating post for user: {}", userId);
+            Post post = new Post();
+            post.setUserId(userId);
+            post.setDescription(description);
+            post.setCreatedAt(LocalDateTime.now().toString());
 
-        List<String> mediaUrls = new ArrayList<>();
-        if (files != null && files.length > 0) {
-            if (files.length > 3) {
-                throw new IllegalArgumentException("Maximum 3 media files allowed");
-            }
+            List<String> mediaUrls = new ArrayList<>();
+            if (files != null && files.length > 0) {
+                if (files.length > 3) {
+                    throw new IllegalArgumentException("Maximum 3 media files allowed");
+                }
 
-            // Create uploads directory if it doesn't exist
-            File uploadDir = new File(UPLOAD_DIR);
-            if (!uploadDir.exists()) {
-                uploadDir.mkdirs();
-            }
+                // Create uploads directory if it doesn't exist
+                File uploadDir = new File(UPLOAD_DIR);
+                if (!uploadDir.exists()) {
+                    logger.info("Creating upload directory: {}", UPLOAD_DIR);
+                    uploadDir.mkdirs();
+                }
 
-            // Save each file and generate a URL
-            for (MultipartFile file : files) {
-                if (!file.isEmpty()) {
-                    String fileName = UUID.randomUUID() + "_" + file.getOriginalFilename();
-                    Path filePath = Paths.get(UPLOAD_DIR + fileName);
-                    Files.write(filePath, file.getBytes());
-                    // URL to access the file (relative to the server)
-                    String fileUrl = "/uploads/" + fileName;
-                    mediaUrls.add(fileUrl);
+                // Save each file and generate a URL
+                for (MultipartFile file : files) {
+                    if (!file.isEmpty()) {
+                        String fileName = UUID.randomUUID() + "_" + file.getOriginalFilename();
+                        Path filePath = Paths.get(UPLOAD_DIR + fileName);
+                        logger.info("Saving file to: {}", filePath);
+                        Files.write(filePath, file.getBytes());
+                        // URL to access the file (relative to the server)
+                        String fileUrl = "/Uploads/" + fileName;
+                        mediaUrls.add(fileUrl);
+                        logger.info("Generated URL: {}", fileUrl);
+                    }
                 }
             }
-        }
-        post.setMediaUrls(mediaUrls);
+            post.setMediaUrls(mediaUrls);
 
-        Post savedPost = postRepository.save(post);
-        return ResponseEntity.status(201).body(savedPost); // 201 Created
+            Post savedPost = postRepository.save(post);
+            logger.info("Post saved with ID: {}", savedPost.getId());
+            return ResponseEntity.status(201).body(savedPost); // 201 Created
+        } catch (IOException e) {
+            logger.error("Failed to save media files: {}", e.getMessage());
+            throw new RuntimeException("Failed to save media files: " + e.getMessage());
+        }
     }
 
     /**
@@ -82,6 +95,7 @@ public class PostController {
      */
     @GetMapping
     public ResponseEntity<List<Post>> getAllPosts() {
+        logger.info("Fetching all posts");
         List<Post> posts = postRepository.findAll();
         return ResponseEntity.ok(posts); // 200 OK
     }
@@ -100,6 +114,7 @@ public class PostController {
             @RequestBody Post updatedPost,
             @RequestHeader("userId") String userId,
             @RequestHeader("role") String role) {
+        logger.info("Updating post ID: {} by user: {}", id, userId);
         Post post = postRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Post not found"));
 
@@ -115,6 +130,7 @@ public class PostController {
         }
 
         Post savedPost = postRepository.save(post);
+        logger.info("Post updated: {}", savedPost.getId());
         return ResponseEntity.ok(savedPost); // 200 OK
     }
 
@@ -130,6 +146,7 @@ public class PostController {
             @PathVariable String id,
             @RequestHeader("userId") String userId,
             @RequestHeader("role") String role) {
+        logger.info("Deleting post ID: {} by user: {}", id, userId);
         Post post = postRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Post not found"));
 
@@ -143,12 +160,14 @@ public class PostController {
             for (String mediaUrl : post.getMediaUrls()) {
                 File file = new File("." + mediaUrl); // Resolve relative path
                 if (file.exists()) {
+                    logger.info("Deleting file: {}", file.getPath());
                     file.delete();
                 }
             }
         }
 
         postRepository.delete(post);
+        logger.info("Post deleted: {}", id);
         return ResponseEntity.noContent().build(); // 204 No Content
     }
 
@@ -164,6 +183,7 @@ public class PostController {
             @PathVariable String postId,
             @RequestBody Comment comment,
             @RequestHeader("userId") String userId) {
+        logger.info("Adding comment to post ID: {} by user: {}", postId, userId);
         Post post = postRepository.findById(postId)
                 .orElseThrow(() -> new IllegalArgumentException("Post not found"));
 
@@ -173,6 +193,7 @@ public class PostController {
 
         post.getComments().add(comment);
         Post savedPost = postRepository.save(post);
+        logger.info("Comment added to post: {}", postId);
         return ResponseEntity.ok(savedPost); // 200 OK
     }
 
@@ -190,6 +211,7 @@ public class PostController {
             @PathVariable String commentId,
             @RequestBody Comment updatedComment,
             @RequestHeader("userId") String userId) {
+        logger.info("Updating comment ID: {} in post ID: {} by user: {}", commentId, postId, userId);
         Post post = postRepository.findById(postId)
                 .orElseThrow(() -> new IllegalArgumentException("Post not found"));
 
@@ -205,6 +227,7 @@ public class PostController {
 
         comment.setContent(updatedComment.getContent());
         Post savedPost = postRepository.save(post);
+        logger.info("Comment updated in post: {}", postId);
         return ResponseEntity.ok(savedPost); // 200 OK
     }
 
@@ -220,6 +243,7 @@ public class PostController {
             @PathVariable String postId,
             @PathVariable String commentId,
             @RequestHeader("userId") String userId) {
+        logger.info("Deleting comment ID: {} in post ID: {} by user: {}", commentId, postId, userId);
         Post post = postRepository.findById(postId)
                 .orElseThrow(() -> new IllegalArgumentException("Post not found"));
 
@@ -235,6 +259,7 @@ public class PostController {
 
         post.getComments().remove(comment);
         Post savedPost = postRepository.save(post);
+        logger.info("Comment deleted from post: {}", postId);
         return ResponseEntity.ok(savedPost); // 200 OK
     }
 }

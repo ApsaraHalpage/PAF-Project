@@ -8,16 +8,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Represents a skill-sharing post.
+ * Model class representing a skill-sharing post.
  */
 @Data
 @Document(collection = "posts")
 public class Post {
+
     @Id
     private String id;
-    private String userId; // Links to the user who created the post (email for simplicity)
+    private String userId; // Email of the user who created the post
     private String description;
-    private List<String> mediaUrls; // Up to 3 URLs for photos or videos
     private String createdAt;
-    private List<Comment> comments = new ArrayList<>(); // List of comments on the post
+    private List<String> mediaUrls = new ArrayList<>();
+    private List<Comment> comments = new ArrayList<>();
 }

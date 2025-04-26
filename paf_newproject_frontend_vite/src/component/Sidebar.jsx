@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom';
-import { FaSignInAlt, FaUserPlus, FaUsers } from 'react-icons/fa';
+import { FaReadme, FaSignInAlt, FaUserPlus, FaUsers, FaWallet } from 'react-icons/fa';
 import '../style/Sidebar.css';
-import { FaUpload } from 'react-icons/fa6';
+import { FaBarsProgress, FaPuzzlePiece, FaUpload } from 'react-icons/fa6';
 
 function Sidebar({ isSidebarOpen, setIsSidebarOpen }) {
   return (
@@ -47,8 +47,32 @@ function Sidebar({ isSidebarOpen, setIsSidebarOpen }) {
           className={({ isActive }) => (isActive ? 'active' : '')}
           onClick={() => setIsSidebarOpen(false)}
         >
-          <FaUpload className="nav-icon" aria-hidden="true" /> 
+          <FaReadme className="nav-icon" aria-hidden="true" /> 
           <span>Post</span>
+        </NavLink>
+        <NavLink
+          to="/course-management"
+          className={({ isActive }) => (isActive ? 'active' : '')}
+          onClick={() => setIsSidebarOpen(false)}
+        >
+          <FaPuzzlePiece className="nav-icon" aria-hidden="true" /> 
+          <span>Upload Courses</span>
+        </NavLink>
+        <NavLink
+          to="/courses-wall"
+          className={({ isActive }) => (isActive ? 'active' : '')}
+          onClick={() => setIsSidebarOpen(false)}
+        >
+          <FaWallet className="nav-icon" aria-hidden="true" /> 
+          <span>Courses</span>
+        </NavLink>
+        <NavLink
+          to="/progress-tracking"
+          className={({ isActive }) => (isActive ? 'active' : '')}
+          onClick={() => setIsSidebarOpen(false)}
+        >
+          <FaBarsProgress className="nav-icon" aria-hidden="true" /> 
+          <span>Track Progress</span>
         </NavLink>
       </nav>
     </div>

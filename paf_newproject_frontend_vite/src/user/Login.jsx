@@ -22,10 +22,14 @@ function Login() {
         password,
         role,
       });
-      localStorage.setItem('user', JSON.stringify(response.data));
+      console.log('Login response:', response.data); // Debug: Log the response
+      localStorage.setItem('user', JSON.stringify({ email: response.data.email, role: response.data.role }));
       navigate('/users');
     } catch (err) {
-      setError(err.response?.data?.message || 'Login failed');
+      console.error('Login error:', err.response || err.message); // Debug: Log the error
+      // Extract the error message from the response
+      const errorMessage = err.response?.data?.error || 'Login failed. Please check your credentials.';
+      setError(errorMessage);
     }
   };
 

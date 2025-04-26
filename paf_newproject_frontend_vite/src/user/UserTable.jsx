@@ -16,7 +16,7 @@ function UserTable() {
         const response = await axios.get('http://localhost:8090/api/users');
         setUsers(response.data);
       } catch (err) {
-        setError('Failed to fetch users');
+        setError(err.response?.data?.error || 'Failed to fetch users');
       } finally {
         setLoading(false);
       }
@@ -30,7 +30,7 @@ function UserTable() {
         await axios.delete(`http://localhost:8090/api/users/${id}`);
         setUsers(users.filter((user) => user.id !== id));
       } catch (err) {
-        setError('Failed to delete user');
+        setError(err.response?.data?.error || 'Failed to delete user');
       }
     }
   };
@@ -47,13 +47,7 @@ function UserTable() {
         <div className="table-wrapper">
           <table className="user-table">
             <thead>
-              <tr>
-                <th>ID</th>
-                <th>Username</th>
-                <th>Email</th>
-                <th>Role</th> {/* Added Role column */}
-                <th>Actions</th>
-              </tr>
+              <tr><th>ID</th><th>Username</th><th>Email</th><th>Role</th><th>Actions</th></tr>
             </thead>
             <tbody>
               {users.map((user) => (
@@ -61,7 +55,7 @@ function UserTable() {
                   <td>{user.id}</td>
                   <td>{user.username}</td>
                   <td>{user.email}</td>
-                  <td>{user.role}</td> {/* Display role */}
+                  <td>{user.role}</td>
                   <td>
                     <button
                       className="edit-button"

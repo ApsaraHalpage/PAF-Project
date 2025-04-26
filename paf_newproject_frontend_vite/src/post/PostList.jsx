@@ -22,7 +22,7 @@ function PostList() {
         const response = await axios.get('http://localhost:8090/api/posts');
         setPosts(response.data);
       } catch (err) {
-        setError('Failed to fetch posts');
+        setError(err.response?.data?.error || 'Failed to fetch posts');
       }
     };
     fetchPosts();
@@ -48,7 +48,7 @@ function PostList() {
       setPosts(posts.map(post => (post.id === postId ? response.data : post)));
       setNewComment({ ...newComment, [postId]: '' });
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to add comment');
+      setError(err.response?.data?.error || 'Failed to add comment');
     }
   };
 
@@ -66,7 +66,7 @@ function PostList() {
       setPosts(posts.map(post => (post.id === postId ? response.data : post)));
       setEditComment({ ...editComment, [commentId]: null });
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to edit comment');
+      setError(err.response?.data?.error || 'Failed to edit comment');
     }
   };
 
@@ -82,7 +82,7 @@ function PostList() {
       );
       setPosts(posts.map(post => (post.id === postId ? response.data : post)));
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to delete comment');
+      setError(err.response?.data?.error || 'Failed to delete comment');
     }
   };
 
@@ -100,7 +100,7 @@ function PostList() {
       setPosts(posts.map(post => (post.id === postId ? response.data : post)));
       setEditPost(null);
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to edit post');
+      setError(err.response?.data?.error || 'Failed to edit post');
     }
   };
 
@@ -115,7 +115,7 @@ function PostList() {
       });
       setPosts(posts.filter(post => post.id !== postId));
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to delete post');
+      setError(err.response?.data?.error || 'Failed to delete post');
     }
   };
 
@@ -146,10 +146,10 @@ function PostList() {
                 {post.mediaUrls?.map((url, index) => (
                   <img
                     key={index}
-                    src={`http://localhost:8090${url}`} // Prepend backend base URL
+                    src={`http://localhost:8090${url}`} // Ensure URL matches backend casing
                     alt="Media"
                     className="media-item"
-                    onError={(e) => (e.target.src = 'https://via.placeholder.com/150')} // Fallback image
+                    onError={(e) => console.error(`Failed to load image: http://localhost:8090${url}`)}
                   />
                 ))}
               </div>

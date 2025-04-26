@@ -10,6 +10,9 @@ import Footer from './component/Footer';
 import CreatePost from './post/CreatePost';
 import PostList from './post/PostList.jsx';
 import MessageAdmin from './component/MessageAdmin.jsx';
+import CourseManagement from './component/CourseManagement.jsx';
+import CoursesWall from './component/CoursesWall.jsx';
+import ProgressTracking from './component/ProgressTracking.jsx';
 import './style/App.css';
 
 function App() {
@@ -49,6 +52,9 @@ function App() {
             <Route path="/create-post" element={<CreatePost />} />
             <Route path="/posts" element={<PostList />} />
             <Route path="/message-admin" element={<MessageAdmin />} />
+            <Route path="/course-management" element={<CourseManagement />} />
+        <Route path="/courses-wall" element={<CoursesWall />} />
+        <Route path="/progress-tracking" element={<ProgressTracking />} />
           </Routes>
         </main>
         <Footer />

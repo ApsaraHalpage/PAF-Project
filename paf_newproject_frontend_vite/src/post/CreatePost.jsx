@@ -8,7 +8,7 @@ import '../style/CreatePost.css';
  */
 function CreatePost() {
   const [description, setDescription] = useState('');
-  const [files, setFiles] = useState([]); // Store File objects, not blob URLs
+  const [files, setFiles] = useState([]);
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
@@ -33,9 +33,11 @@ function CreatePost() {
           userId: user.email,
         },
       });
+      console.log('Post created:', response.data); // Log response for debugging
       navigate('/posts');
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to create post');
+      setError(err.response?.data?.error || 'Failed to create post');
+      console.error('Create post error:', err.response || err.message); // Log error
     }
   };
 
@@ -61,6 +63,7 @@ function CreatePost() {
             onChange={(e) => setDescription(e.target.value)}
             required
             aria-label="Description"
+            className='post-creat-descriptionbox'
           />
         </div>
         <div className="form-group">

@@ -22,9 +22,9 @@
 
 .header-logo {
   height: 55px; /* Slightly larger logo for better visibility */
-  width: 55px; /* Maintain aspect ratio */
+  width: 100px; /* Maintain aspect ratio */
   border-radius: 50%; /* Optional: Make the logo circular */
-  object-fit: cover; /* Ensure the logo scales nicely */
+  object-fit:initial; /* Ensure the logo scales nicely */
   transition: transform 0.3s ease;
 }
 

@@ -1,0 +1,211 @@
+/* General container styling */
+.progress-tracking-container {
+  padding: 3rem 1rem;
+  max-width: 900px;
+  margin: 0 auto;
+  background: #f7f9fc;
+}
+
+.progress-tracking-container h2 {
+  margin-bottom: 2rem;
+  color: #1a2a44;
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+/* Error message styling */
+.error-message {
+  color: #ff4d4f;
+  background-color: #fff1f0;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.95rem;
+  text-align: center;
+  border-left: 4px solid #ff4d4f;
+}
+
+/* Progress form styling */
+.progress-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background: #fff;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  margin-bottom: 2rem;
+  color: black;
+}
+
+.form-group-text{
+  color: black;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  
+}
+
+.form-group label {
+  margin-bottom: 0.75rem;
+  color: #1a2a44;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  padding: 1rem;
+  border: 2px solid #e0e4e8;
+  border-radius: 10px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 1rem;
+  background-color: #fff;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #4a90e2;
+  box-shadow: 0 0 8px rgba(74, 144, 226, 0.2);
+}
+
+.form-group textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.progress-form button {
+  background: linear-gradient(90deg, #4a90e2 0%, #357abd 100%);
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.progress-form button:hover {
+  background: linear-gradient(90deg, #357abd 0%, #4a90e2 100%);
+  transform: translateY(-2px);
+}
+
+.progress-form button:nth-child(2) {
+  background: linear-gradient(90deg, #ff4d4f 0%, #d9363e 100%);
+}
+
+.progress-form button:nth-child(2):hover {
+  background: linear-gradient(90deg, #d9363e 0%, #ff4d4f 100%);
+}
+
+/* Progress list styling */
+.progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Progress item styling */
+.progress-item {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  padding: 1.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.progress-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+.progress-item h3 {
+  margin: 0 0 1rem;
+  color: #1a2a44;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.progress-item p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+  color: #34495e;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Progress actions styling */
+.progress-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 1rem;
+}
+
+.progress-actions button {
+  background: linear-gradient(90deg, #4a90e2 0%, #357abd 100%);
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.progress-actions button:hover {
+  background: linear-gradient(90deg, #357abd 0%, #4a90e2 100%);
+  transform: translateY(-2px);
+}
+
+.progress-actions button:nth-child(2) {
+  background: linear-gradient(90deg, #ff4d4f 0%, #d9363e 100%);
+}
+
+.progress-actions button:nth-child(2):hover {
+  background: linear-gradient(90deg, #d9363e 0%, #ff4d4f 100%);
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+  .progress-tracking-container {
+    padding: 1.5rem 0.5rem;
+  }
+
+  .progress-tracking-container h2 {
+    font-size: 1.8rem;
+  }
+
+  .progress-form {
+    padding: 1.5rem;
+  }
+
+  .progress-item {
+    padding: 1rem;
+  }
+
+  .progress-item h3 {
+    font-size: 1.3rem;
+  }
+
+  .progress-item p {
+    font-size: 0.9rem;
+  }
+
+  .progress-actions button {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+  }
+}
