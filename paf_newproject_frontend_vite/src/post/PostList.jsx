@@ -136,8 +136,10 @@ function PostList() {
                 onChange={e => setEditPost({ ...editPost, description: e.target.value })}
                 placeholder="Edit description"
               />
-              <button onClick={() => handleEditPost(post.id)}>Save</button>
-              <button onClick={() => setEditPost(null)}>Cancel</button>
+              <div className="edit-post-actions">
+                <button onClick={() => handleEditPost(post.id)}>Save</button>
+                <button onClick={() => setEditPost(null)}>Cancel</button>
+              </div>
             </div>
           ) : (
             <div className="post-content">
@@ -156,11 +158,11 @@ function PostList() {
             </div>
           )}
           <div className="post-actions">
-            <button onClick={() => handleShare(post.id)}>Share</button>
+            <button onClick={() => handleShare(post.id)} className="share-button">Share</button>
             {(post.userId === user?.email || user?.role === 'admin') && (
               <>
-                <button onClick={() => setEditPost(post)}>Edit</button>
-                <button onClick={() => handleDeletePost(post.id)}>Delete</button>
+                <button onClick={() => setEditPost(post)} className="edit-button">Edit</button>
+                <button onClick={() => handleDeletePost(post.id)} className="delete-button">Delete</button>
               </>
             )}
           </div>
@@ -169,28 +171,30 @@ function PostList() {
             {post.comments?.map(comment => (
               <div key={comment.id} className="comment">
                 {editComment[comment.id] !== undefined ? (
-                  <div>
+                  <div className="edit-comment-form">
                     <textarea
                       value={editComment[comment.id] || ''}
                       onChange={e => setEditComment({ ...editComment, [comment.id]: e.target.value })}
                     />
-                    <button onClick={() => handleEditComment(post.id, comment.id)}>Save</button>
-                    <button onClick={() => setEditComment({ ...editComment, [comment.id]: undefined })}>
-                      Cancel
-                    </button>
+                    <div className="edit-comment-actions">
+                      <button onClick={() => handleEditComment(post.id, comment.id)}>Save</button>
+                      <button onClick={() => setEditComment({ ...editComment, [comment.id]: undefined })}>
+                        Cancel
+                      </button>
+                    </div>
                   </div>
                 ) : (
-                  <div>
+                  <div className="comment-content">
                     <p>
-                      <strong>{comment.userId}</strong> ({comment.createdAt}): {comment.content}
+                      <strong>{comment.userId}</strong> <span>({comment.createdAt})</span>: {comment.content}
                     </p>
                     {comment.userId === user?.email && (
-                      <>
+                      <div className="comment-actions">
                         <button onClick={() => setEditComment({ ...editComment, [comment.id]: comment.content })}>
                           Edit
                         </button>
                         <button onClick={() => handleDeleteComment(post.id, comment.id)}>Delete</button>
-                      </>
+                      </div>
                     )}
                   </div>
                 )}

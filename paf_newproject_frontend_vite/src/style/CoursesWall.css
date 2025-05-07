@@ -1,98 +1,161 @@
 /* General container styling */
 .courses-wall-container {
-  padding: 3rem 1rem;
-  max-width: 900px;
+  padding: 3rem 2rem;
+  max-width: 1000px;
   margin: 0 auto;
-  background: #f7f9fc;
+  background: linear-gradient(135deg, #f8fafc 0%, #e5e7eb 100%);
+  min-height: 100vh;
 }
 
 .courses-wall-container h2 {
-  margin-bottom: 2rem;
-  color: #1a2a44;
-  font-family: 'Poppins', sans-serif;
-  font-size: 2.2rem;
-  font-weight: 600;
+  margin-bottom: 2.5rem;
+  color: #1e3a8a;
+  font-family: 'Inter', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
   text-align: center;
   letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 /* Error message styling */
 .error-message {
-  color: #ff4d4f;
-  background-color: #fff1f0;
-  padding: 0.75rem 1rem;
-  border-radius: 8px;
-  margin-bottom: 1.5rem;
-  font-family: 'Roboto', sans-serif;
-  font-size: 0.95rem;
+  color: #dc2626;
+  background-color: #fef2f2;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
   text-align: center;
-  border-left: 4px solid #ff4d4f;
+  border-left: 5px solid #dc2626;
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* Course list styling */
 .course-list {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 2rem;
 }
 
 /* Course item styling */
 .course-item {
-  background: #fff;
-  border-radius: 15px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-  padding: 1.5rem;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  padding: 2rem;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #e5e7eb;
 }
 
 .course-item:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
 }
 
 .course-item h3 {
-  margin: 0 0 1rem;
-  color: #1a2a44;
-  font-family: 'Poppins', sans-serif;
-  font-size: 1.5rem;
-  font-weight: 600;
+  margin: 0 0 1.5rem;
+  color: #1e3a8a;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  border-bottom: 2px solid #3b82f6;
+  padding-bottom: 0.5rem;
 }
 
-.course-item p {
-  margin: 0.5rem 0;
-  font-size: 1rem;
-  color: #34495e;
-  font-family: 'Roboto', sans-serif;
+.course-description {
+  margin: 0.75rem 0;
+  font-size: 1.1rem;
+  color: #1f2937;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
 }
 
-.course-item a {
+.pdf-link {
   display: inline-block;
-  margin: 0.5rem 0;
-  color: #4a90e2;
-  font-family: 'Roboto', sans-serif;
+  margin: 0.75rem 0;
+  color: #10b981;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
   text-decoration: none;
-  font-weight: 500;
+  transition: color 0.3s ease, transform 0.2s ease;
 }
 
-.course-item a:hover {
+.pdf-link:hover {
+  color: #047857;
   text-decoration: underline;
+  transform: translateX(5px);
 }
 
 .course-video {
   width: 100%;
-  max-width: 400px;
-  margin: 1rem 0;
-  border-radius: 10px;
+  max-width: 450px;
+  margin: 1.5rem 0;
+  border-radius: 15px;
+  border: 2px solid #e5e7eb;
+  transition: border-color 0.3s ease;
+}
+
+.course-video:hover {
+  border-color: #3b82f6;
+}
+
+.course-meta {
+  margin: 0.75rem 0;
+  font-size: 0.95rem;
+  color: #6b7280;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
 }
 
 /* Responsive design */
-@media (max-width: 600px) {
+@media (max-width: 768px) {
+  .courses-wall-container {
+    padding: 2rem 1rem;
+  }
+
+  .courses-wall-container h2 {
+    font-size: 2rem;
+  }
+
+  .course-item {
+    padding: 1.5rem;
+  }
+
+  .course-item h3 {
+    font-size: 1.5rem;
+  }
+
+  .course-description {
+    font-size: 1rem;
+  }
+
+  .course-video {
+    max-width: 100%;
+  }
+
+  .pdf-link {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
   .courses-wall-container {
     padding: 1.5rem 0.5rem;
   }
 
   .courses-wall-container h2 {
-    font-size: 1.8rem;
+    font-size: 1.75rem;
   }
 
   .course-item {
@@ -103,11 +166,15 @@
     font-size: 1.3rem;
   }
 
-  .course-item p {
-    font-size: 0.9rem;
+  .course-description {
+    font-size: 0.95rem;
   }
 
   .course-video {
     max-width: 100%;
+  }
+
+  .pdf-link {
+    font-size: 0.9rem;
   }
 }

@@ -157,10 +157,12 @@ function CourseManagement() {
             onChange={(e) => setVideo(e.target.files[0])}
           />
         </div>
-        <button type="submit">{editCourse ? 'Update Course' : 'Add Course'}</button>
-        {editCourse && (
-          <button type="button" onClick={() => setEditCourse(null)}>Cancel</button>
-        )}
+        <div className="form-actions">
+          <button type="submit" className="submit-button">{editCourse ? 'Update Course' : 'Add Course'}</button>
+          {editCourse && (
+            <button type="button" onClick={() => setEditCourse(null)} className="cancel-button">Cancel</button>
+          )}
+        </div>
       </form>
 
       <h2>All Courses</h2>
@@ -168,7 +170,7 @@ function CourseManagement() {
         {courses.map(course => (
           <div key={course.id} className="course-item">
             <h3>{course.title}</h3>
-            <p>{course.description}</p>
+            <p className="course-description">{course.description}</p>
             {course.pdfUrl && (
               <a href={`http://localhost:8090${course.pdfUrl}`} target="_blank" rel="noopener noreferrer">
                 View PDF
@@ -177,10 +179,10 @@ function CourseManagement() {
             {course.videoUrl && (
               <video controls src={`http://localhost:8090${course.videoUrl}`} className="course-video" />
             )}
-            <p>Created At: {course.createdAt}</p>
+            <p className="course-meta">Created At: {course.createdAt}</p>
             <div className="course-actions">
-              <button onClick={() => handleEdit(course)}>Edit</button>
-              <button onClick={() => handleDelete(course.id)}>Delete</button>
+              <button onClick={() => handleEdit(course)} className="edit-button">Edit</button>
+              <button onClick={() => handleDelete(course.id)} className="delete-button">Delete</button>
             </div>
           </div>
         ))}

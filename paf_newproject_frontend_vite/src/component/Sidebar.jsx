@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { FaReadme, FaSignInAlt, FaUserPlus, FaUsers, FaWallet } from 'react-icons/fa';
+import { FaReadme, FaSignInAlt, FaUserPlus, FaUsers, FaWallet, FaHome } from 'react-icons/fa';
 import '../style/Sidebar.css';
 import { FaBarsProgress, FaPuzzlePiece, FaUpload } from 'react-icons/fa6';
 
@@ -10,6 +10,14 @@ function Sidebar({ isSidebarOpen, setIsSidebarOpen }) {
         <h2>Menu</h2>
       </div>
       <nav className="sidebar-nav">
+        <NavLink
+          to="/"
+          className={({ isActive }) => (isActive ? 'active' : '')}
+          onClick={() => setIsSidebarOpen(false)}
+        >
+          <FaHome className="nav-icon" aria-hidden="true" /> 
+          <span>Home</span>
+        </NavLink>
         <NavLink
           to="/login"
           className={({ isActive }) => (isActive ? 'active' : '')}

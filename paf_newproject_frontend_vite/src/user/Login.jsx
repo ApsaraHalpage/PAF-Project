@@ -37,7 +37,7 @@ function Login() {
     <div className="login-container">
       <h2>Login</h2>
       {error && <p className="error-message">{error}</p>}
-      <form onSubmit={handleSubmit} className="login-form">
+      <form onSubmit={handleSubmit} className="login-form" autoComplete="off">
         <div className="form-group">
           <label htmlFor="email">Email</label>
           <input
@@ -47,6 +47,7 @@ function Login() {
             onChange={(e) => setEmail(e.target.value)}
             required
             aria-label="Email"
+            autoComplete="off"
           />
         </div>
         <div className="form-group">
@@ -58,6 +59,7 @@ function Login() {
             onChange={(e) => setPassword(e.target.value)}
             required
             aria-label="Password"
+            autoComplete="new-password"
           />
         </div>
         <div className="form-group">

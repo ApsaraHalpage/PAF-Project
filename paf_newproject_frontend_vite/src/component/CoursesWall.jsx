@@ -36,16 +36,16 @@ function CoursesWall() {
         {courses.map(course => (
           <div key={course.id} className="course-item">
             <h3>{course.title}</h3>
-            <p>{course.description}</p>
+            <p className="course-description">{course.description}</p>
             {course.pdfUrl && (
-              <a href={`http://localhost:8090${course.pdfUrl}`} target="_blank" rel="noopener noreferrer">
+              <a href={`http://localhost:8090${course.pdfUrl}`} target="_blank" rel="noopener noreferrer" className="pdf-link">
                 View PDF
               </a>
             )}
             {course.videoUrl && (
               <video controls src={`http://localhost:8090${course.videoUrl}`} className="course-video" />
             )}
-            <p>Created At: {course.createdAt}</p>
+            <p className="course-meta">Created At: {course.createdAt}</p>
           </div>
         ))}
       </div>

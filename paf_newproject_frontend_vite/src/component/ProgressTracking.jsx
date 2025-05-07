@@ -138,6 +138,7 @@ function ProgressTracking() {
             value={courseId}
             onChange={(e) => setCourseId(e.target.value)}
             required
+            className="form-group-text"
           >
             <option value="">Select a course</option>
             {courses.map(course => (
@@ -167,10 +168,12 @@ function ProgressTracking() {
             onChange={(e) => setNotes(e.target.value)}
           />
         </div>
-        <button type="submit">{editProgress ? 'Update Progress' : 'Add Progress'}</button>
-        {editProgress && (
-          <button type="button" onClick={() => setEditProgress(null)}>Cancel</button>
-        )}
+        <div className="form-actions">
+          <button type="submit" className="submit-button">{editProgress ? 'Update Progress' : 'Add Progress'}</button>
+          {editProgress && (
+            <button type="button" onClick={() => setEditProgress(null)} className="cancel-button">Cancel</button>
+          )}
+        </div>
       </form>
 
       <h2>Your Progress</h2>
@@ -178,12 +181,12 @@ function ProgressTracking() {
         {progressList.map(progress => (
           <div key={progress.id} className="progress-item">
             <h3>{getCourseTitle(progress.courseId)}</h3>
-            <p>Completion: {progress.completionPercentage}%</p>
-            <p>Notes: {progress.notes || 'None'}</p>
-            <p>Last Updated: {progress.updatedAt}</p>
+            <p className="progress-completion">Completion: {progress.completionPercentage}%</p>
+            <p className="progress-notes">Notes: {progress.notes || 'None'}</p>
+            <p className="progress-meta">Last Updated: {progress.updatedAt}</p>
             <div className="progress-actions">
-              <button onClick={() => handleEdit(progress)}>Edit</button>
-              <button onClick={() => handleDelete(progress.id)}>Delete</button>
+              <button onClick={() => handleEdit(progress)} className="edit-button">Edit</button>
+              <button onClick={() => handleDelete(progress.id)} className="delete-button">Delete</button>
             </div>
           </div>
         ))}

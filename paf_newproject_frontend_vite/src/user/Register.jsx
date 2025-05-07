@@ -66,7 +66,7 @@ function Register() {
     <div className="register-container">
       <h2>Register</h2>
       {error && <p className="error-message">{error}</p>}
-      <form onSubmit={handleSubmit} className="register-form">
+      <form onSubmit={handleSubmit} className="register-form" autoComplete="off">
         <div className="form-group">
           <label htmlFor="username">Username</label>
           <input
@@ -86,6 +86,7 @@ function Register() {
             id="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            autoComplete="off"
           />
           {validationErrors.email && (
             <p className="error-message">{validationErrors.email}</p>
@@ -98,6 +99,7 @@ function Register() {
             id="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            autoComplete="new-password"
           />
           {validationErrors.password && (
             <p className="error-message">{validationErrors.password}</p>
