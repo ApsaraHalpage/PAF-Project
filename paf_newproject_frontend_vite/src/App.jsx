@@ -15,6 +15,7 @@ import CoursesWall from './component/CoursesWall.jsx';
 import ProgressTracking from './component/ProgressTracking.jsx';
 import Home from './component/Home.jsx'; // Import the new Home component
 import './style/App.css';
+import FeedbackManagement from './component/FeedbackManagement.jsx';
 
 function App() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -54,6 +55,7 @@ function App() {
             <Route path="/course-management" element={<CourseManagement />} />
             <Route path="/courses-wall" element={<CoursesWall />} />
             <Route path="/progress-tracking" element={<ProgressTracking />} />
+            <Route path="/feedback-management" element={<FeedbackManagement />} />
           </Routes>
         </main>
         <Footer />

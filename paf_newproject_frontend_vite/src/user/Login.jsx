@@ -66,6 +66,7 @@ function Login() {
           <label htmlFor="role">Role</label>
           <select
             id="role"
+            className="form-group-dropdown"
             value={role}
             onChange={(e) => setRole(e.target.value)}
             required

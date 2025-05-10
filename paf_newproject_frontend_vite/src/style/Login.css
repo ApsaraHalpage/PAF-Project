@@ -43,8 +43,7 @@
   font-size: 1rem;
 }
 
-.form-group input,
-.form-group select {
+.form-group input{
   padding: 0.75rem;
   border: 1px solid #dcdcdc;
   border-radius: 5px;
@@ -53,6 +52,22 @@
   background-color: #f5f7fa;
   color: #34495e;
 }
+.form-group select {
+  padding: 0.75rem;
+  border: 1px solid #dcdcdc;
+  min-width: 10%;
+  border-radius: 5px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+  background-color: #f5f7fa;
+  color: #34495e;
+}
+
+.form-group-dropdown{
+  min-width: 900px;
+  width: 100%;
+  max-width: 100%;
+}
 
 .form-group select {
   appearance: none; /* Remove default arrow for custom styling */
@@ -60,6 +75,7 @@
   background-repeat: no-repeat;
   background-position: right 0.75rem center;
   background-size: 1rem;
+  
 }
 
 .form-group input:focus,

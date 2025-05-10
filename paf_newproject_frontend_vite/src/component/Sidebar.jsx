@@ -2,6 +2,7 @@ import { NavLink } from 'react-router-dom';
 import { FaReadme, FaSignInAlt, FaUserPlus, FaUsers, FaWallet, FaHome } from 'react-icons/fa';
 import '../style/Sidebar.css';
 import { FaBarsProgress, FaPuzzlePiece, FaUpload } from 'react-icons/fa6';
+import FeedbackManagement from './FeedbackManagement';
 
 function Sidebar({ isSidebarOpen, setIsSidebarOpen }) {
   return (
@@ -81,6 +82,14 @@ function Sidebar({ isSidebarOpen, setIsSidebarOpen }) {
         >
           <FaBarsProgress className="nav-icon" aria-hidden="true" /> 
           <span>Track Progress</span>
+        </NavLink>
+        <NavLink
+          to="/feedback-management"
+          className={({ isActive }) => (isActive ? 'active' : '')}
+          onClick={() => setIsSidebarOpen(false)}
+        >
+          <FaBarsProgress className="nav-icon" aria-hidden="true" /> 
+          <span>Feedback Management</span>
         </NavLink>
       </nav>
     </div>

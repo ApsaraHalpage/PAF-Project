@@ -20,7 +20,7 @@ public class CorsConfig implements WebMvcConfigurer {
      */
     @Override
     public void addCorsMappings(CorsRegistry registry) {
-        logger.info("Configuring CORS for /api/** and /Uploads/**");
+        logger.info("Configuring CORS for /api/**, /Uploads/**, and /api/feedback/**");
         registry.addMapping("/api/**") // Apply to all /api endpoints
                 .allowedOrigins("http://localhost:5173")
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
@@ -30,6 +30,12 @@ public class CorsConfig implements WebMvcConfigurer {
         registry.addMapping("/Uploads/**") // Allow image and file access
                 .allowedOrigins("http://localhost:5173")
                 .allowedMethods("GET", "OPTIONS")
+                .allowedHeaders("*")
+                .allowCredentials(false);
+
+        registry.addMapping("/api/feedback/**") // Allow feedback endpoints
+                .allowedOrigins("http://localhost:5173")
+                .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                 .allowedHeaders("*")
                 .allowCredentials(false);
     }
