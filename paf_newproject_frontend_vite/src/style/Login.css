@@ -43,6 +43,10 @@
   font-size: 1rem;
 }
 
+.form-group-in{
+  border-radius: 30px;
+  max-width: 400px;
+}
 .form-group input{
   padding: 0.75rem;
   border: 1px solid #dcdcdc;
@@ -64,9 +68,11 @@
 }
 
 .form-group-dropdown{
-  min-width: 900px;
-  width: 100%;
-  max-width: 100%;
+  min-width: 170px;
+  border: 1px solid #dcdcdc;
+  width: 400px;
+  border-radius: 60px;
+  height: 60px;
 }
 
 .form-group select {

@@ -109,6 +109,7 @@ function Register() {
           <label htmlFor="role">Role</label>
           <select
             id="role"
+            className="form-group-dropdown-reg"
             value={role}
             onChange={(e) => setRole(e.target.value)}
             required

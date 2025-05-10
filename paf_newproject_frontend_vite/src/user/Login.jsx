@@ -48,6 +48,7 @@ function Login() {
             required
             aria-label="Email"
             autoComplete="off"
+            className="form-group-in"
           />
         </div>
         <div className="form-group">
@@ -60,6 +61,7 @@ function Login() {
             required
             aria-label="Password"
             autoComplete="new-password"
+             className="form-group-in"
           />
         </div>
         <div className="form-group">
