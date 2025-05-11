@@ -28,10 +28,12 @@
   color: #e0e0ff; /* Lighter shade for the header text */
 }
 
+
 .sidebar-nav {
   flex: 1;
   padding: 1rem 0;
 }
+
 
 .sidebar-nav a {
   display: flex;
