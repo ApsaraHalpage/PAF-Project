@@ -10,7 +10,7 @@ function Register() {
   const [role, setRole] = useState('student'); // Default to "student"
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const [validationErrors, setValidationErrors] = useState({});
+  const [validationErrors, setValidationErrors] = useState({});//
   const navigate = useNavigate();
 
   const validateForm = () => {
@@ -126,7 +126,7 @@ function Register() {
         </button>
       </form>
       <p>
-        Already have an account? <a href="/login">Login here</a>
+        Already have an account? <a href="/login">Login here</a> 
       </p>
     </div>
   );
