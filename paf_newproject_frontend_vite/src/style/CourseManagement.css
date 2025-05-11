@@ -126,6 +126,7 @@
 
 .submit-button {
   background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+  background-color: #34d399;
   color: #ffffff;
 }
 
