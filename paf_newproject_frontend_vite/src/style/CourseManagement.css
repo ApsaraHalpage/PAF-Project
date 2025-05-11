@@ -129,10 +129,12 @@
   color: #ffffff;
 }
 
+
 .cancel-button {
   background: linear-gradient(90deg, #6b7280 0%, #9ca3af 100%);
   color: #ffffff;
 }
+
 
 .course-form button:hover {
   transform: translateY(-3px);
