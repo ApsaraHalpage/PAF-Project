@@ -78,6 +78,7 @@
   background-color: #ffffff; /* White accent bar for active link */
 }
 
+
 /* Responsive Design */
 @media (max-width: 768px) {
   .sidebar {
